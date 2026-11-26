@@ -468,7 +468,13 @@ function AppContent() {
   }
 
   return (
-    <div className={cn('atelier-shell relative min-h-dvh overflow-x-clip bg-background pb-[calc(5.75rem+var(--safe-bottom))]', isKiosk && 'select-none')}>
+    <div
+      className={cn(
+        'atelier-shell relative min-h-dvh overflow-x-clip bg-background pb-[calc(5.75rem+var(--safe-bottom))]',
+        features.amazingFriday && 'atelier-shell--af',
+        isKiosk && 'select-none',
+      )}
+    >
       {isKiosk && idle && (
         <KioskScreensaver
           storeName={settings.storeName}
@@ -484,6 +490,13 @@ function AppContent() {
       {!settings.isOpen && (
         <div className="border-b bg-destructive/10 px-4 py-2 text-center text-sm text-destructive">
           {copy.closedMessage} · {formatCopy(copy.closedHint, vars)}
+        </div>
+      )}
+
+      {features.amazingFriday && !iceCreamImmersive && (
+        <div className="atelier-af-ribbon" role="status">
+          <span className="atelier-af-ribbon__mark">جمعه شگفت‌انگیز</span>
+          <span className="atelier-af-ribbon__copy">پیشنهادهای ویژه روی منوی چیل‌بار</span>
         </div>
       )}
 

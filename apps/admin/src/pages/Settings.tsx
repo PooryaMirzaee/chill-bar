@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useSearchParams } from 'react-router-dom'
 import { Save, Palette, Store, Bot, MessageSquare, Type, Smile, Volume2, LayoutGrid, Home, Sparkles, Calculator, Coffee, Disc3, CreditCard } from 'lucide-react'
 import type { StoreSettings, AiSettings, SmsSettings, AdminAlertSettings, PosSettings, PaymentSettings } from '@chill-bar/shared'
 import { DEFAULT_AI_SETTINGS, DEFAULT_SMS_SETTINGS, DEFAULT_ADMIN_ALERT_SETTINGS, DEFAULT_POS_SETTINGS, DEFAULT_STORE_SETTINGS, DEFAULT_PAYMENT_SETTINGS, mergeCoffeeFortuneSettings, mergeMallClubSettings, mergeSpinCampaignSettings } from '@chill-bar/shared'
@@ -21,6 +22,7 @@ import { PosSettingsPanel } from '../components/PosSettingsPanel'
 import { SpinCampaignSettingsPanel } from '../components/SpinCampaignSettingsPanel'
 
 const FEATURE_LABELS: Record<string, string> = {
+  amazingFriday: 'تم جمعه شگفت‌انگیز (منوی مشتری)',
   spinWheel: 'گردونه شانس',
   aiWaiter: 'گارسون هوشمند',
   scratchSurprise: 'کارت اسکرچ',
@@ -33,9 +35,38 @@ const FEATURE_LABELS: Record<string, string> = {
 
 type Tab = 'store' | 'appearance' | 'home' | 'menu' | 'copy' | 'moods' | 'combo' | 'fortune' | 'spin' | 'features' | 'pos' | 'ai' | 'sms' | 'payments' | 'alerts'
 
+const VALID_TABS: Tab[] = [
+  'store',
+  'appearance',
+  'home',
+  'menu',
+  'copy',
+  'moods',
+  'combo',
+  'fortune',
+  'spin',
+  'features',
+  'pos',
+  'ai',
+  'sms',
+  'payments',
+  'alerts',
+]
+
 export function Settings() {
   const queryClient = useQueryClient()
-  const [tab, setTab] = useState<Tab>('store')
+  const [searchParams, setSearchParams] = useSearchParams()
+  const tabParam = searchParams.get('tab')
+  const [tab, setTab] = useState<Tab>(
+    tabParam && VALID_TABS.includes(tabParam as Tab) ? (tabParam as Tab) : 'store',
+  )
+  useEffect(() => {
+    if (tabParam && VALID_TABS.includes(tabParam as Tab)) setTab(tabParam as Tab)
+  }, [tabParam])
+  const selectTab = (next: Tab) => {
+    setTab(next)
+    setSearchParams(next === 'store' ? {} : { tab: next }, { replace: true })
+  }
   const { data } = useQuery({
     queryKey: ['settings'],
     queryFn: () => api<StoreSettings>('/api/settings'),
@@ -242,49 +273,49 @@ export function Settings() {
       )}
 
       <div className="settings-tabs">
-        <button type="button" className={tab === 'store' ? 'active' : ''} onClick={() => setTab('store')}>
+        <button type="button" className={tab === 'store' ? 'active' : ''} onClick={() => selectTab('store')}>
           <Store size={16} /> فروشگاه
         </button>
-        <button type="button" className={tab === 'appearance' ? 'active' : ''} onClick={() => setTab('appearance')}>
+        <button type="button" className={tab === 'appearance' ? 'active' : ''} onClick={() => selectTab('appearance')}>
           <Palette size={16} /> ظاهر و لوگو
         </button>
-        <button type="button" className={tab === 'home' ? 'active' : ''} onClick={() => setTab('home')}>
+        <button type="button" className={tab === 'home' ? 'active' : ''} onClick={() => selectTab('home')}>
           <Home size={16} /> صفحه خانه
         </button>
-        <button type="button" className={tab === 'menu' ? 'active' : ''} onClick={() => setTab('menu')}>
+        <button type="button" className={tab === 'menu' ? 'active' : ''} onClick={() => selectTab('menu')}>
           <LayoutGrid size={16} /> ظاهر منو
         </button>
-        <button type="button" className={tab === 'copy' ? 'active' : ''} onClick={() => setTab('copy')}>
+        <button type="button" className={tab === 'copy' ? 'active' : ''} onClick={() => selectTab('copy')}>
           <Type size={16} /> متن‌های اپ
         </button>
-        <button type="button" className={tab === 'moods' ? 'active' : ''} onClick={() => setTab('moods')}>
+        <button type="button" className={tab === 'moods' ? 'active' : ''} onClick={() => selectTab('moods')}>
           <Smile size={16} /> مودها
         </button>
-        <button type="button" className={tab === 'combo' ? 'active' : ''} onClick={() => setTab('combo')}>
+        <button type="button" className={tab === 'combo' ? 'active' : ''} onClick={() => selectTab('combo')}>
           <Sparkles size={16} /> پیشنهاد ترکیب
         </button>
-        <button type="button" className={tab === 'fortune' ? 'active' : ''} onClick={() => setTab('fortune')}>
+        <button type="button" className={tab === 'fortune' ? 'active' : ''} onClick={() => selectTab('fortune')}>
           <Coffee size={16} /> فال قهوه
         </button>
-        <button type="button" className={tab === 'spin' ? 'active' : ''} onClick={() => setTab('spin')}>
+        <button type="button" className={tab === 'spin' ? 'active' : ''} onClick={() => selectTab('spin')}>
           <Disc3 size={16} /> گردونه کمپین
         </button>
-        <button type="button" className={tab === 'pos' ? 'active' : ''} onClick={() => setTab('pos')}>
+        <button type="button" className={tab === 'pos' ? 'active' : ''} onClick={() => selectTab('pos')}>
           <Calculator size={16} /> صندوق
         </button>
-        <button type="button" className={tab === 'ai' ? 'active' : ''} onClick={() => setTab('ai')}>
+        <button type="button" className={tab === 'ai' ? 'active' : ''} onClick={() => selectTab('ai')}>
           <Bot size={16} /> هوش مصنوعی
         </button>
-        <button type="button" className={tab === 'sms' ? 'active' : ''} onClick={() => setTab('sms')}>
+        <button type="button" className={tab === 'sms' ? 'active' : ''} onClick={() => selectTab('sms')}>
           <MessageSquare size={16} /> پیامک
         </button>
-        <button type="button" className={tab === 'payments' ? 'active' : ''} onClick={() => setTab('payments')}>
+        <button type="button" className={tab === 'payments' ? 'active' : ''} onClick={() => selectTab('payments')}>
           <CreditCard size={16} /> درگاه پرداخت
         </button>
-        <button type="button" className={tab === 'alerts' ? 'active' : ''} onClick={() => setTab('alerts')}>
+        <button type="button" className={tab === 'alerts' ? 'active' : ''} onClick={() => selectTab('alerts')}>
           <Volume2 size={16} /> اعلان صوتی
         </button>
-        <button type="button" className={tab === 'features' ? 'active' : ''} onClick={() => setTab('features')}>
+        <button type="button" className={tab === 'features' ? 'active' : ''} onClick={() => selectTab('features')}>
           قابلیت‌ها
         </button>
       </div>

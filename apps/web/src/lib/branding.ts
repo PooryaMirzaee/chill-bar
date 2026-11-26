@@ -42,6 +42,7 @@ export function applyBranding(settings: StoreSettings) {
   }
 
   root.classList.toggle('accent-glow-off', !appearance.accentGlow)
+  root.classList.toggle('theme-amazing-friday', settings.features?.amazingFriday === true)
 
   const favicon = resolveAssetUrl(appearance.faviconUrl)
   if (favicon) {

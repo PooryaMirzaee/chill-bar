@@ -975,3 +975,222 @@ body {
   color: #c62828;
   font-weight: 600;
 }
+
+/* ── جمعه شگفت‌انگیز — night parlor overlay (toggle: features.amazingFriday) ──
+   Charcoal marble + champagne ember; scoop orange stays the brand pulse.
+   Not generic neon-yellow Black Friday. */
+
+html.theme-amazing-friday {
+  --af-ink: #0e1016;
+  --af-slate: #171a22;
+  --af-panel: #1e222c;
+  --af-mist: #9aa3b5;
+  --af-champagne: #e8d2a8;
+  --af-ember: #f0a45a;
+  --marble: #14171f;
+  --marble-deep: #0e1016;
+  --scoop: #1c2029;
+  --ink: #f4f1ea;
+  --ink-soft: #a8b0c0;
+  --mist: #5c6474;
+  --frost: color-mix(in srgb, white 8%, transparent);
+  --glass: color-mix(in srgb, #1c2029 78%, transparent);
+  --background: var(--af-ink);
+  --foreground: #f4f1ea;
+  --card: var(--af-panel);
+  --card-foreground: #f4f1ea;
+  --muted: #252a35;
+  --muted-foreground: var(--af-mist);
+  --secondary: #252a35;
+  --secondary-foreground: #f4f1ea;
+  --border: color-mix(in srgb, white 10%, transparent);
+  --accent: color-mix(in srgb, var(--scoop-orange) 18%, #1c2029);
+  --accent-foreground: var(--af-champagne);
+}
+
+html.theme-amazing-friday body {
+  background:
+    radial-gradient(90% 55% at 100% -10%, color-mix(in srgb, var(--scoop-orange) 22%, transparent), transparent 55%),
+    radial-gradient(70% 45% at 0% 100%, color-mix(in srgb, var(--af-champagne) 10%, transparent), transparent 50%),
+    linear-gradient(180deg, #12151c 0%, var(--af-ink) 45%, #0a0c11 100%);
+  color: var(--ink);
+}
+
+html.theme-amazing-friday .atelier-shell::before {
+  background:
+    radial-gradient(circle at 30% 28%, color-mix(in srgb, var(--af-champagne) 28%, transparent), transparent 58%),
+    radial-gradient(circle at 74% 64%, var(--scoop-orange-glow), transparent 62%);
+  opacity: 0.42;
+  filter: blur(2px);
+}
+
+html.theme-amazing-friday .atelier-shell::after {
+  opacity: 0.055;
+  mix-blend-mode: soft-light;
+}
+
+html.theme-amazing-friday .atelier-header {
+  background: color-mix(in srgb, #141820 82%, transparent);
+  box-shadow:
+    0 1px 0 color-mix(in srgb, white 6%, transparent),
+    0 14px 40px color-mix(in srgb, black 35%, transparent);
+}
+
+html.theme-amazing-friday .atelier-brand-title {
+  color: #f7f3ec;
+}
+
+html.theme-amazing-friday .atelier-brand-sub {
+  color: var(--af-mist);
+}
+
+html.theme-amazing-friday .atelier-brand-mark {
+  background: var(--af-panel);
+  box-shadow:
+    0 12px 28px color-mix(in srgb, black 40%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--af-champagne) 22%, transparent),
+    inset 0 1px 0 color-mix(in srgb, white 12%, transparent);
+}
+
+html.theme-amazing-friday .atelier-af-ribbon {
+  position: relative;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding: 0.55rem 1rem;
+  text-align: center;
+  background:
+    linear-gradient(
+      105deg,
+      color-mix(in srgb, var(--af-ink) 88%, black),
+      color-mix(in srgb, #1a1510 70%, var(--scoop-orange-deep)),
+      color-mix(in srgb, var(--af-ink) 88%, black)
+    );
+  border-bottom: 1px solid color-mix(in srgb, var(--af-champagne) 28%, transparent);
+  overflow: hidden;
+}
+
+html.theme-amazing-friday .atelier-af-ribbon::before {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    color-mix(in srgb, var(--af-champagne) 18%, transparent) 46%,
+    transparent 62%
+  );
+  transform: translateX(-120%);
+  animation: af-shimmer 7.5s var(--ease-out) infinite;
+}
+
+@keyframes af-shimmer {
+  0%, 18% { transform: translateX(-120%); }
+  42% { transform: translateX(120%); }
+  100% { transform: translateX(120%); }
+}
+
+html.theme-amazing-friday .atelier-af-ribbon__mark {
+  position: relative;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--af-champagne);
+  text-shadow: 0 0 18px color-mix(in srgb, var(--scoop-orange) 35%, transparent);
+}
+
+html.theme-amazing-friday .atelier-af-ribbon__copy {
+  position: relative;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: color-mix(in srgb, #f4f1ea 82%, var(--af-mist));
+}
+
+html.theme-amazing-friday .atelier-search__field {
+  background: color-mix(in srgb, var(--af-panel) 92%, transparent) !important;
+  border-color: color-mix(in srgb, white 10%, transparent) !important;
+  color: #f4f1ea !important;
+  box-shadow:
+    0 10px 28px color-mix(in srgb, black 28%, transparent),
+    inset 0 1px 0 color-mix(in srgb, white 8%, transparent) !important;
+}
+
+html.theme-amazing-friday .atelier-menu-row,
+html.theme-amazing-friday .atelier-card-elevated,
+html.theme-amazing-friday .atelier-surface,
+html.theme-amazing-friday .atelier-weather,
+html.theme-amazing-friday .atelier-cat-band,
+html.theme-amazing-friday .atelier-mood-tile,
+html.theme-amazing-friday .atelier-cat-tile {
+  background: color-mix(in srgb, var(--af-panel) 94%, transparent);
+  border-color: color-mix(in srgb, white 8%, transparent);
+  color: #f4f1ea;
+}
+
+html.theme-amazing-friday .atelier-section-title {
+  color: #f7f3ec;
+}
+
+html.theme-amazing-friday .atelier-section-desc,
+html.theme-amazing-friday .atelier-menu-meta,
+html.theme-amazing-friday .atelier-cat-band__count {
+  color: var(--af-mist);
+}
+
+html.theme-amazing-friday .atelier-menu-name,
+html.theme-amazing-friday .atelier-cat-band__name {
+  color: #f4f1ea;
+}
+
+html.theme-amazing-friday .atelier-menu-price {
+  color: var(--af-champagne);
+}
+
+html.theme-amazing-friday .atelier-dock__tray {
+  background: color-mix(in srgb, #161a22 90%, transparent);
+  box-shadow:
+    0 18px 48px color-mix(in srgb, black 45%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--af-champagne) 14%, transparent),
+    inset 0 1px 0 color-mix(in srgb, white 8%, transparent);
+}
+
+html.theme-amazing-friday .atelier-dock__tab {
+  color: var(--af-mist);
+}
+
+html.theme-amazing-friday .atelier-dock__tab[data-active='true'] {
+  color: var(--af-champagne);
+  background: color-mix(in srgb, var(--scoop-orange) 18%, #1a1510);
+}
+
+html.theme-amazing-friday .atelier-dock__tab[data-active='true']::after {
+  background: var(--scoop-orange);
+  box-shadow: 0 0 14px var(--scoop-orange-glow);
+}
+
+html.theme-amazing-friday .atelier-cart-fab {
+  background: linear-gradient(155deg, var(--scoop-orange), var(--scoop-orange-deep)) !important;
+  box-shadow:
+    0 12px 28px color-mix(in srgb, var(--scoop-orange) 35%, transparent),
+    0 0 0 3px color-mix(in srgb, var(--af-champagne) 28%, transparent) !important;
+}
+
+html.theme-amazing-friday .atelier-chip-rail button,
+html.theme-amazing-friday .atelier-chip {
+  background: color-mix(in srgb, var(--af-panel) 88%, transparent) !important;
+  color: var(--af-mist) !important;
+  border-color: color-mix(in srgb, white 10%, transparent) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.theme-amazing-friday .atelier-af-ribbon::before {
+    animation: none;
+    transform: none;
+    opacity: 0.35;
+  }
+}
