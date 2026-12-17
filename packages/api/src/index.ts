@@ -20,6 +20,7 @@ import { adminIceCreamRoutes } from './routes/admin.iceCream.js'
 import { adminOrderRoutes } from './routes/admin.orders.js'
 import { adminMenuRoutes } from './routes/admin.menu.js'
 import { adminDashboardRoutes } from './routes/admin.dashboard.js'
+import { adminLaunchRoutes } from './routes/admin.launch.js'
 import { adminSettingsRoutes } from './routes/admin.settings.js'
 import { adminUploadRoutes } from './routes/admin.upload.js'
 import { adminUserRoutes } from './routes/admin.users.js'
@@ -33,6 +34,7 @@ import { spinRoutes, adminSpinRoutes } from './routes/spin.js'
 import { mallRoutes } from './routes/mall.js'
 import { adminMallRoutes } from './routes/admin.mall.js'
 import { wsRoutes } from './routes/ws.js'
+import { yaldaFalRoutes } from './routes/yaldaFal.js'
 import { prisma } from './prisma.js'
 import fastifyStatic from '@fastify/static'
 import { UPLOADS_DIR, ensureUploadsDir } from './lib/uploads.js'
@@ -89,6 +91,7 @@ async function main() {
   await app.register(spinRoutes)
   await app.register(mallRoutes)
   await app.register(paymentRoutes)
+  await app.register(yaldaFalRoutes)
   await app.register(adminSettingsRoutes)
 
   // Admin (protected inside each module)
@@ -101,6 +104,7 @@ async function main() {
   await app.register(adminOrderRoutes)
   await app.register(adminMenuRoutes)
   await app.register(adminDashboardRoutes)
+  await app.register(adminLaunchRoutes)
   await app.register(adminUserRoutes)
   await app.register(adminShiftRoutes)
   await app.register(adminPosRoutes)

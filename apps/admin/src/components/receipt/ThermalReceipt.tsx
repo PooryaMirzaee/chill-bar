@@ -46,6 +46,12 @@ export interface ThermalReceiptProps {
   showPrices?: boolean
   preview?: boolean
   nested?: boolean
+  /** Random Hafez faal (Yalda) under customer receipt footer */
+  yaldaFal?: {
+    title: string
+    poet: string
+    lines: string[]
+  } | null
 }
 
 function formatReceiptPrice(value: number): string {
@@ -100,6 +106,7 @@ export function ThermalReceipt({
   showPrices,
   preview = false,
   nested = false,
+  yaldaFal = null,
 }: ThermalReceiptProps) {
   const isKitchen = copyType === 'kitchen'
   const showItemPrices = showPrices ?? !isKitchen
@@ -289,6 +296,21 @@ export function ThermalReceipt({
       <footer className="tr-footer">
         {!isKitchen && footerText && <p className="tr-footer-text">{footerText}</p>}
         {showQrCode && <img src={qrUrl} alt="" className="tr-qr" width={104} height={104} />}
+        {!isKitchen && yaldaFal && yaldaFal.lines.length > 0 && (
+          <section className="tr-yalda-fal">
+            <Divider style={dividerStyle} />
+            <p className="tr-yalda-fal-label">فال یلدا</p>
+            <p className="tr-yalda-fal-title">{yaldaFal.title}</p>
+            <div className="tr-yalda-fal-body">
+              {yaldaFal.lines.map((line, i) => (
+                <p key={i} className="tr-yalda-fal-line">
+                  {line}
+                </p>
+              ))}
+            </div>
+            <p className="tr-yalda-fal-poet">— {yaldaFal.poet}</p>
+          </section>
+        )}
         {templateId === 'stripe' && !isKitchen && (
           <div className="tr-stripe-banner tr-stripe-banner--footer" aria-hidden>
             ═══ ✦ ═══

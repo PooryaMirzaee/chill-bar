@@ -23,6 +23,7 @@ import { SpinCampaignSettingsPanel } from '../components/SpinCampaignSettingsPan
 
 const FEATURE_LABELS: Record<string, string> = {
   amazingFriday: 'تم جمعه شگفت‌انگیز (منوی مشتری)',
+  yaldaFal: 'فال یلدا زیر رسید (حافظ / گنجور)',
   spinWheel: 'گردونه شانس',
   aiWaiter: 'گارسون هوشمند',
   scratchSurprise: 'کارت اسکرچ',

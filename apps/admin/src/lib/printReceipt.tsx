@@ -4,6 +4,14 @@ import type { PosSettings, StoreSettings } from '@chill-bar/shared'
 import { ORDER_CHANNEL_LABEL, PAYMENT_METHOD_LABEL } from '@chill-bar/shared'
 import type { ThermalReceiptProps } from '../components/receipt/ThermalReceipt'
 import { ThermalReceipt } from '../components/receipt/ThermalReceipt'
+import { api } from './api'
+
+export type YaldaFalPayload = {
+  title: string
+  poet: string
+  lines: string[]
+  url?: string | null
+}
 
 const PRINT_GAP_DIALOG_MS = 2000
 const PRINT_GAP_SILENT_MS = 700
@@ -267,7 +275,28 @@ export function buildOrderReceiptCopies(
   return copies
 }
 
-export function printOrderReceipts(
+async function fetchYaldaFalIfEnabled(store: StoreSettings): Promise<YaldaFalPayload | null> {
+  if (!store.features?.yaldaFal) return null
+  try {
+    const fal = await api<YaldaFalPayload>('/api/yalda-fal')
+    if (!fal?.lines?.length) return null
+    return fal
+  } catch {
+    return null
+  }
+}
+
+function attachYaldaFal(
+  copies: ThermalReceiptProps[],
+  fal: YaldaFalPayload | null,
+): ThermalReceiptProps[] {
+  if (!fal) return copies
+  return copies.map((copy) =>
+    copy.copyType === 'kitchen' ? copy : { ...copy, yaldaFal: fal },
+  )
+}
+
+export async function printOrderReceipts(
   order: ReceiptOrderLike,
   store: StoreSettings,
   posSettings: PosSettings,
@@ -288,7 +317,9 @@ export function printOrderReceipts(
   const mode = resolvePrintMode(posSettings, options)
   if (mode === 'off') return Promise.resolve()
 
-  return printThermalReceiptBatch(copies, { mode })
+  const needsFal = copies.some((copy) => copy.copyType !== 'kitchen')
+  const fal = needsFal ? await fetchYaldaFalIfEnabled(store) : null
+  return printThermalReceiptBatch(attachYaldaFal(copies, fal), { mode })
 }
 
 export function printKitchenReceipt(
@@ -374,10 +405,11 @@ export function buildSampleReceiptProps(
   }
 }
 
-export function printSampleReceipt(
+export async function printSampleReceipt(
   store: Pick<StoreSettings, 'storeName'> & Partial<StoreSettings>,
   posSettings: PosSettings,
 ) {
+  const fullStore = store as StoreSettings
   const copies = buildOrderReceiptCopies(
     {
       code: 'CB-PREVIEW',
@@ -412,11 +444,12 @@ export function printSampleReceipt(
       paidAmount: 300000,
       changeAmount: 20000,
     },
-    store as StoreSettings,
+    fullStore,
     posSettings,
   )
-  printThermalReceiptBatch(
-    copies.length ? copies : [buildSampleReceiptProps(store, posSettings)],
-    { mode: posSettings.receiptPrintMode === 'off' ? 'dialog' : posSettings.receiptPrintMode },
-  )
+  const base = copies.length ? copies : [buildSampleReceiptProps(store, posSettings)]
+  const fal = await fetchYaldaFalIfEnabled(fullStore)
+  return printThermalReceiptBatch(attachYaldaFal(base, fal), {
+    mode: posSettings.receiptPrintMode === 'off' ? 'dialog' : posSettings.receiptPrintMode,
+  })
 }

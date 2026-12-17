@@ -69,6 +69,7 @@ export const DEFAULT_STORE_SETTINGS: StoreSettings = {
     coffeeFortune: true,
     mallClub: true,
     amazingFriday: false,
+    yaldaFal: false,
   },
   kioskIdleSeconds: 60,
   appearance: DEFAULT_APPEARANCE,
