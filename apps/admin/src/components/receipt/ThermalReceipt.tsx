@@ -300,7 +300,6 @@ export function ThermalReceipt({
           <section className="tr-yalda-fal">
             <Divider style={dividerStyle} />
             <p className="tr-yalda-fal-label">فال یلدا</p>
-            <p className="tr-yalda-fal-title">{yaldaFal.title}</p>
             <div className="tr-yalda-fal-body">
               {yaldaFal.lines.map((line, i) => (
                 <p key={i} className="tr-yalda-fal-line">
@@ -308,7 +307,7 @@ export function ThermalReceipt({
                 </p>
               ))}
             </div>
-            <p className="tr-yalda-fal-poet">— {yaldaFal.poet}</p>
+            <p className="tr-yalda-fal-poet">— {yaldaFal.poet || yaldaFal.title}</p>
           </section>
         )}
         {templateId === 'stripe' && !isKitchen && (

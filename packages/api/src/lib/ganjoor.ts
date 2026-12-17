@@ -13,6 +13,7 @@ type GanjoorVerse = {
 }
 
 type GanjoorFaalResponse = {
+  id?: number
   title?: string
   fullTitle?: string
   plainText?: string
@@ -37,6 +38,26 @@ function linesFromVerses(verses: GanjoorVerse[]): string[] {
     .filter(Boolean)
 }
 
+/** "غزل شمارهٔ ۴۹۰" from Ganjoor title / slug — not the poet name. */
+export function ghazalCitation(payload: GanjoorFaalResponse): string {
+  const title = payload.title?.trim() || ''
+  if (/غزل/.test(title) && /شماره/.test(title)) return title
+
+  const full = payload.fullTitle?.trim() || ''
+  const fromFull = full.match(/غزل\s*شماره[ٔ\u200c\s]*[۰-۹0-9]+/)
+  if (fromFull?.[0]) return fromFull[0].replace(/\s+/g, ' ').trim()
+
+  const slug = payload.urlSlug?.trim() || ''
+  const slugNum = slug.match(/sh(\d+)/i)?.[1]
+  if (slugNum) return `غزل شمارهٔ ${slugNum}`
+
+  if (typeof payload.id === 'number' && payload.id > 0) {
+    return `غزل شمارهٔ ${payload.id}`
+  }
+
+  return title || 'غزل حافظ'
+}
+
 export function formatYaldaFal(payload: GanjoorFaalResponse, maxCouplets = MAX_COUPLETS): YaldaFal {
   const fromPlain = payload.plainText ? linesFromPlainText(payload.plainText) : []
   const fromVerses = Array.isArray(payload.verses) ? linesFromVerses(payload.verses) : []
@@ -49,9 +70,12 @@ export function formatYaldaFal(payload: GanjoorFaalResponse, maxCouplets = MAX_C
       : `https://ganjoor.net${pathOrUrl.startsWith('/') ? '' : '/'}${pathOrUrl}`
     : null
 
+  const citation = ghazalCitation(payload)
+
   return {
-    title: payload.title?.trim() || 'فال حافظ',
-    poet: 'حافظ',
+    title: citation,
+    // Attribution under the poem must be the ghazal number, not "حافظ"
+    poet: citation,
     lines,
     url,
   }
